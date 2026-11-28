@@ -4590,6 +4590,12 @@ body.dark-mode .popup-modal {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.12);
 }
 .blog-card-header {
     height: 160px;

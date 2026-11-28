@@ -44,7 +44,7 @@
             </div>
 
             <div class="blog-grid">
-                <div class="blog-card">
+                <div class="blog-card" onclick="openBlogModal('selenium-wd')">
                     <div class="blog-card-header"><i class="fas fa-bug"></i></div>
                     <div class="blog-card-content">
                         <h3>Getting Started with Selenium WebDriver</h3>
@@ -296,6 +296,14 @@
         </div>
     </section>
 
+    <!-- Blog Article Modal -->
+    <div class="popup-overlay" id="blog-modal">
+        <div class="popup-modal" style="max-width: 800px; max-height: 90vh;">
+            <button class="popup-close" onclick="closeBlogModal()"><i class="fas fa-times"></i></button>
+            <div id="blog-modal-content"></div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -318,5 +326,70 @@
     </footer>
 
     <script src="main.js"></script>
+    <script>
+        const blogArticles = {
+            'selenium-wd': {
+                title: 'Getting Started with Selenium WebDriver',
+                icon: 'fa-bug',
+                readTime: '5 min',
+                tag: 'Automation',
+                content: `
+                    <p>Selenium WebDriver is a powerful tool for automating web browsers. This guide will help you get started with your first automation script.</p>
+                    <h3>Prerequisites</h3>
+                    <ul>
+                        <li>Java Development Kit (JDK) 8 or higher</li>
+                        <li>Eclipse IDE or IntelliJ IDEA</li>
+                        <li>Selenium WebDriver JAR files</li>
+                        <li>Browser drivers (ChromeDriver, GeckoDriver, etc.)</li>
+                    </ul>
+                    <h3>Setting Up the Project</h3>
+                    <p>Create a new Java project and add the Selenium WebDriver JAR files to your classpath. Download the appropriate browser driver for your browser version.</p>
+                    <h3>Your First Script</h3>
+                    <p>Write a simple script to open a browser, navigate to a URL, and perform basic interactions like clicking buttons and entering text.</p>
+                    <p>This is just a placeholder. Full article coming soon!</p>
+                `
+            }
+        };
+
+        function openBlogModal(articleId) {
+            const article = blogArticles[articleId] || {
+                title: 'Article Coming Soon',
+                icon: 'fa-file-alt',
+                readTime: 'TBD',
+                tag: 'General',
+                content: '<p>This article is currently being written. Check back soon for the full content!</p>'
+            };
+            
+            const modalContent = document.getElementById('blog-modal-content');
+            modalContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <i class="fas ${article.icon}" style="font-size: 3rem; color: var(--primary);"></i>
+                    <h2 style="margin: 1rem 0;">${article.title}</h2>
+                    <div style="display: flex; justify-content: center; gap: 1rem; color: var(--text-light);">
+                        <span><i class="fas fa-clock"></i> ${article.readTime} read</span>
+                        <span><i class="fas fa-tag"></i> ${article.tag}</span>
+                    </div>
+                </div>
+                <div style="line-height: 1.8; color: var(--text-light);">
+                    ${article.content}
+                </div>
+            `;
+            
+            document.getElementById('blog-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blog-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Add click handlers to all blog cards
+        document.querySelectorAll('.blog-card').forEach(card => {
+            card.addEventListener('click', () => {
+                openBlogModal('default');
+            });
+        });
+    </script>
 </body>
 </html>
