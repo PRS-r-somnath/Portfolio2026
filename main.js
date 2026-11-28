@@ -396,18 +396,17 @@ function animateStats() {
     const statValues = document.querySelectorAll('.stat-value[data-target]');
     statValues.forEach(stat => {
         const target = parseInt(stat.dataset.target);
-        const duration = 2000;
-        const step = target / (duration / 16);
         let current = 0;
+        const increment = target / 50;
         const timer = setInterval(() => {
-            current += step;
+            current += increment;
             if (current >= target) {
                 stat.textContent = target + '+';
                 clearInterval(timer);
             } else {
                 stat.textContent = Math.floor(current);
             }
-        }, 16);
+        }, 30);
     });
 }
 
@@ -415,7 +414,7 @@ function animateStats() {
 const statsSection = document.querySelector('.stats-dashboard-section');
 if (statsSection) {
     // Trigger immediately on load
-    setTimeout(animateStats, 300);
+    animateStats();
     
     // Also trigger when scrolled into view
     const observer = new IntersectionObserver((entries) => {
