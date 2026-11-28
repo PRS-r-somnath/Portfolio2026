@@ -412,26 +412,22 @@ function animateStats() {
 }
 
 // Trigger stats animation when section is visible
-document.addEventListener('DOMContentLoaded', () => {
-    const statsSection = document.querySelector('.stats-dashboard-section');
-    if (statsSection) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateStats();
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        observer.observe(statsSection);
-        
-        // Fallback: trigger if already in view
-        const rect = statsSection.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-            setTimeout(animateStats, 500);
-        }
-    }
-});
+const statsSection = document.querySelector('.stats-dashboard-section');
+if (statsSection) {
+    // Trigger immediately on load
+    setTimeout(animateStats, 300);
+    
+    // Also trigger when scrolled into view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateStats();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    observer.observe(statsSection);
+}
 
 // ===== NEWSLETTER FORM =====
 const newsletterForm = document.getElementById('newsletter-form');
