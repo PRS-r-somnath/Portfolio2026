@@ -27,7 +27,13 @@
                     <li><a href="experience.html" class="nav-link">Experience</a></li>
                     <li><a href="skills.html" class="nav-link">Skills</a></li>
                     <li><a href="projects.html" class="nav-link">Projects</a></li>
-                    <li><a href="javascript-projects.html" class="nav-link">JavaScript</a></li>
+                                        <li><a href="javascript-projects.html" class="nav-link">JavaScript</a></li>
+                    <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                    <li><a href="github.html" class="nav-link">GitHub</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                    <li><a href="github.html" class="nav-link">GitHub</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
                     <li><a href="certificates.html" class="nav-link">Certificates</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
@@ -88,6 +94,126 @@
             </div>
         </div>
     </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search portfolio..." id="search-input">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Dashboard -->
+    <section class="section stats-dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Stats <span class="highlight">Dashboard</span></h2>
+                <p class="section-subtitle">My numbers at a glance</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" data-target="3">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="3">0</div>
+                    <div class="stat-label">Companies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="50">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="99">0</div>
+                    <div class="stat-label">JavaScript Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="17">0</div>
+                    <div class="stat-label">Certificates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="4">0</div>
+                    <div class="stat-label">Languages</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Testimonials <span class="highlight">& Recommendations</span></h2>
+                <p class="section-subtitle">What people say about me</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Somnath demonstrated exceptional skills in QA automation. His attention to detail and ability to quickly adapt to new technologies made him a valuable team member at DXC.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">TM</div>
+                        <div class="testimonial-info">
+                            <h4>Team Manager</h4>
+                            <p>DXC Technology</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Excellent frontend developer with a strong eye for design. Somnath delivered high-quality responsive websites for CubeAISolution and exceeded expectations.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">TL</div>
+                        <div class="testimonial-info">
+                            <h4>Team Lead</h4>
+                            <p>CubeAISolution</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Professional and dedicated. Somnath handled technical support queries efficiently and communicated clearly with users during his time at redBus.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SL</div>
+                        <div class="testimonial-info">
+                            <h4>Supervisor</h4>
+                            <p>redBus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to my newsletter for updates on new projects, articles, and resources.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Accessibility Tools -->
+    <div class="accessibility-tools">
+        <button class="accessibility-toggle" id="accessibility-toggle" title="Accessibility Options">
+            <i class="fas fa-universal-access"></i>
+        </button>
+        <div class="accessibility-panel" id="accessibility-panel">
+            <div class="accessibility-option">
+                <label>Font Size</label>
+                <div>
+                    <button onclick="adjustFontSize(-1)">A-</button>
+                    <button onclick="adjustFontSize(1)">A+</button>
+                </div>
+            </div>
+            <div class="accessibility-option">
+                <label>High Contrast</label>
+                <button onclick="toggleHighContrast()">Toggle</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">

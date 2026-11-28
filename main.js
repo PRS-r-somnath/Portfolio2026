@@ -361,3 +361,94 @@ if (!sessionStorage.getItem('portfolio-welcomed')) {
         }, 800);
     });
 }
+
+// ===== ACCESSIBILITY TOOLS =====
+const accessibilityToggle = document.getElementById('accessibility-toggle');
+const accessibilityPanel = document.getElementById('accessibility-panel');
+let currentFontSize = 100;
+let highContrastMode = false;
+
+if (accessibilityToggle) {
+    accessibilityToggle.addEventListener('click', () => {
+        accessibilityPanel.classList.toggle('active');
+    });
+}
+
+function adjustFontSize(delta) {
+    currentFontSize = Math.max(80, Math.min(140, currentFontSize + delta * 10));
+    document.documentElement.style.fontSize = currentFontSize + '%';
+}
+
+function toggleHighContrast() {
+    highContrastMode = !highContrastMode;
+    document.body.classList.toggle('high-contrast', highContrastMode);
+}
+
+// Close accessibility panel when clicking outside
+document.addEventListener('click', (e) => {
+    if (accessibilityPanel && !e.target.closest('.accessibility-tools')) {
+        accessibilityPanel.classList.remove('active');
+    }
+});
+
+// ===== STATS ANIMATION =====
+function animateStats() {
+    const statValues = document.querySelectorAll('.stat-value[data-target]');
+    statValues.forEach(stat => {
+        const target = parseInt(stat.dataset.target);
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                stat.textContent = target + '+';
+                clearInterval(timer);
+            } else {
+                stat.textContent = Math.floor(current);
+            }
+        }, 16);
+    });
+}
+
+// Trigger stats animation when section is visible
+const statsSection = document.querySelector('.stats-dashboard-section');
+if (statsSection) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateStats();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    observer.observe(statsSection);
+}
+
+// ===== NEWSLETTER FORM =====
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast("Thanks for subscribing! You'll receive updates soon.");
+        newsletterForm.reset();
+    });
+}
+
+// ===== SEARCH FUNCTIONALITY =====
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        if (query.length < 2) return;
+        
+        // Simple search across headings and paragraphs
+        const headings = document.querySelectorAll('h1, h2, h3, h4, p');
+        headings.forEach(el => {
+            if (el.textContent.toLowerCase().includes(query)) {
+                el.style.backgroundColor = 'rgba(46, 204, 113, 0.2)';
+                setTimeout(() => el.style.backgroundColor = '', 2000);
+            }
+        });
+    });
+}
