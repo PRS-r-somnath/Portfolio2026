@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somnath Gorai - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f8f9fa;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232ecc71' fill-opacity='0.02'%3E%3Cpath d='M40 0c22.091 0 40 17.909 40 40S62.091 80 40 80 0 62.091 0 40 17.909 0 40 0zm0 4C20.118 4 4 20.118 4 40s16.118 36 36 36 36-16.118 36-36S59.882 4 40 4z'/%3E%3Cpath d='M40 8c17.673 0 32 14.327 32 32S57.673 72 40 72 8 57.673 8 40 22.327 8 40 8zm0 4C24.536 12 12 24.536 12 40s12.536 28 28 28 28-12.536 28-28S55.464 12 40 12z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 80px 80px;
+            padding: 40px 20px;
+        }
+        .resume {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            border: 1px solid #e0e0e0;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2ecc71;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #1a1a2e;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .header h2 {
+            color: #27ae60;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+        }
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5a6c7d;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h3 {
+            color: #2ecc71;
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        .summary {
+            color: #5a6c7d;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+            padding-left: 25px;
+            border-left: 3px solid #a8e6cf;
+        }
+        .experience-item h4, .education-item h4 {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        .experience-item .company, .education-item .institution {
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 1.05em;
+        }
+        .experience-item .duration, .education-item .duration {
+            color: #95a5a6;
+            font-style: italic;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+        .experience-item ul {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+        .experience-item li {
+            margin-bottom: 8px;
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .skill-category h4 {
+            color: #1a1a2e;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        .skill-category ul {
+            margin-left: 20px;
+        }
+        .skill-category li {
+            margin-bottom: 6px;
+            color: #5a6c7d;
+        }
+        .projects-section {
+            margin-top: 20px;
+        }
+        .projects-note {
+            color: #5a6c7d;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        .featured-projects {
+            margin-bottom: 20px;
+        }
+        .featured-projects h4 {
+            color: #1a1a2e;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .featured-projects p {
+            color: #5a6c7d;
+            margin-bottom: 5px;
+        }
+        .featured-projects .tech {
+            color: #27ae60;
+            font-size: 0.9em;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume {
+                box-shadow: none;
+                padding: 40px;
+                border-radius: 0;
+            }
+        }
+        @media screen and (max-width: 768px) {
+            .resume {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+            .header h2 {
+                font-size: 1.2em;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="header">
+            <h1>Somnath Gorai</h1>
+            <h2>Software Engineer | QA Automation | Frontend Development</h2>
+            <div class="contact-info">
+                <span>📧 somnathgorai.p@gmail.com</span>
+                <span>📱 +91 7708981161</span>
+                <span>📍 Coimbatore, Tamil Nadu, India</span>
+                <span>🔗 linkedin.com/in/somnath-gorai-prs</span>
+                <span>🔗 github.com/PRS-r-somnath</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Professional Summary</h3>
+            <div class="summary">
+                <p>Software Engineer with experience in frontend development and software engineering, specializing in QA automation, Java, Selenium WebDriver, TestNG, Page Object Model, and test execution. Currently working as Analyst II – Software Engineering at DXC Technology, focusing on quality assurance and test automation across three project workstreams: CASA HATS, PBS, and Base Data Creation. Previously worked as Frontend Developer at CubeAISolution, converting Figma designs into responsive web interfaces. B.E. Computer Science and Engineering graduate with CGPA of 8.9 from Nandha Engineering College.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Experience</h3>
+            <div class="experience-item">
+                <h4>L1 Technical Support</h4>
+                <div class="company">redBus</div>
+                <div class="duration">August 2026 – October 2026</div>
+                <ul>
+                    <li>Worked in Level 1 Technical Support</li>
+                    <li>Assisted with initial troubleshooting and technical support queries</li>
+                    <li>Helped identify and resolve basic technical issues</li>
+                    <li>Supported issue reporting and escalation to the appropriate teams</li>
+                    <li>Communicated with users to understand and address reported problems</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h4>Analyst II – Software Engineering</h4>
+                <div class="company">DXC Technology</div>
+                <div class="duration">December 2025 – Present</div>
+                <p style="color: #7f8c8d; margin-bottom: 10px; font-style: italic;">Working across three project workstreams: CASA HATS, PBS, and Base Data Creation.</p>
+                
+                <h5 style="color: #2c3e50; margin-top: 15px; margin-bottom: 8px;">1. CASA HATS – Ongoing Project</h5>
+                <ul>
+                    <li>Joined the project during Phase 2</li>
+                    <li>Perform functional and system testing across application modules</li>
+                    <li>Work on Claim Enquiry, General Enquiries, CLASS, and LPC application areas</li>
+                    <li>Develop and maintain test automation scripts using Java and Selenium WebDriver</li>
+                    <li>Use TestNG, Maven, XPath, and Page Object Model</li>
+                    <li>Execute test cases, investigate failures, debug automation scripts, and validate application behaviour</li>
+                </ul>
+
+                <h5 style="color: #2c3e50; margin-top: 15px; margin-bottom: 8px;">2. PBS – PBS Upgrade and e-Accounts Impact Testing</h5>
+                <ul>
+                    <li>Work with Lloyd's and Company submission scenarios</li>
+                    <li>Validate Cash, Delinked, OP, AP, and RP submission types</li>
+                    <li>Execute test cases and compare actual results against expected results</li>
+                    <li>Identify and investigate unexpected application behaviour</li>
+                </ul>
+
+                <h5 style="color: #2c3e50; margin-top: 15px; margin-bottom: 8px;">3. Base Data Creation – TSD Environment</h5>
+                <ul>
+                    <li>Prepare and validate test data for testing activities</li>
+                    <li>Support CASA Claim Creation, XCS CLASS, e-Accounts, and LORS</li>
+                    <li>Work with Lloyd's, ILU, and LIRMA business flows</li>
+                    <li>Verify data availability and suitability for downstream testing</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h4>Frontend Developer</h4>
+                <div class="company">CubeAISolution</div>
+                <div class="duration">April 2024 – 2025</div>
+                <ul>
+                    <li>Converting UI/UX designs from Figma into frontend web pages</li>
+                    <li>Developing responsive website layouts</li>
+                    <li>Implementing page structures using HTML</li>
+                    <li>Styling interfaces using CSS</li>
+                    <li>Adding frontend interactions using JavaScript</li>
+                    <li>Maintaining consistency between design references and implemented interfaces</li>
+                    <li>Working on real-world website pages including cubeaisolutions.com and KBlocks</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Education</h3>
+            <div class="education-item">
+                <h4>Bachelor of Engineering in Computer Science and Engineering</h4>
+                <div class="institution">Nandha Engineering College, Erode</div>
+                <div class="duration">2019 – 2023</div>
+                <p style="color: #7f8c8d; margin-top: 8px;">CGPA: 8.9</p>
+            </div>
+            <div class="education-item">
+                <h4>HSC</h4>
+                <div class="institution">Kongu Matriculation Higher Secondary School, Uthukuli</div>
+                <div class="duration">2018 – 2019</div>
+                <p style="color: #7f8c8d; margin-top: 8px;">Percentage: 73.5%</p>
+            </div>
+            <div class="education-item">
+                <h4>SSLC</h4>
+                <div class="institution">Kongu Matriculation Higher Secondary School, Uthukuli</div>
+                <div class="duration">2016 – 2017</div>
+                <p style="color: #7f8c8d; margin-top: 8px;">Percentage: 85.5%</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Technical Skills</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <ul>
+                        <li>Java (Primary)</li>
+                        <li>JavaScript (Frontend)</li>
+                        <li>Python (Basic)</li>
+                        <li>SQL (Working Knowledge)</li>
+                        <li>Visual Basic</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>QA & Automation</h4>
+                    <ul>
+                        <li>Selenium WebDriver</li>
+                        <li>Java Automation</li>
+                        <li>TestNG</li>
+                        <li>Page Object Model</li>
+                        <li>XPath</li>
+                        <li>UI Automation</li>
+                        <li>Functional Testing</li>
+                        <li>Test Case Execution</li>
+                        <li>Test Script Development</li>
+                        <li>Debugging</li>
+                        <li>Reusable Automation Utilities</li>
+                        <li>Test Suite Management</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Database Management</h4>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>SQL Queries</li>
+                        <li>Database Connectivity</li>
+                        <li>CRUD Operations</li>
+                        <li>Database Validation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Java Development</h4>
+                    <ul>
+                        <li>Object-Oriented Programming (OOP)</li>
+                        <li>Classes and Objects</li>
+                        <li>Inheritance</li>
+                        <li>Polymorphism</li>
+                        <li>Encapsulation</li>
+                        <li>Abstraction</li>
+                        <li>Exception Handling</li>
+                        <li>Collections</li>
+                        <li>JDBC</li>
+                        <li>Hibernate</li>
+                        <li>Spring Boot</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Frontend Development</h4>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Responsive Web Design</li>
+                        <li>UI Implementation</li>
+                        <li>Figma-to-HTML Conversion</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Tools & Design</h4>
+                    <ul>
+                        <li>Figma</li>
+                        <li>UI/UX Design Fundamentals</li>
+                        <li>MS Office</li>
+                        <li>Visual Interface Design</li>
+                        <li>Eclipse IDE</li>
+                        <li>Visual Studio Code</li>
+                        <li>MySQL Workbench</li>
+                        <li>Git</li>
+                        <li>GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Projects</h3>
+            <div class="projects-note">
+                <p>Featured and notable projects demonstrating my technical skills:</p>
+            </div>
+            <div class="featured-projects">
+                <h4>SkillHub – Full-Stack Web Application</h4>
+                <p>A skill-sharing platform that connects learners and instructors. Learners can discover learning opportunities, book sessions, and provide reviews, while instructors can create and manage their sessions.</p>
+                <p><strong>User Roles:</strong> Learner, Instructor, Administrator</p>
+                <p><strong>Main Features:</strong> Registration, Login, JWT Authentication, Profile Management, Session Management, Booking, Cancellation, Reviews, Administration, Course Management, Categories, Quizzes, Results</p>
+                <p class="tech">Technologies: Java, Spring Boot, MySQL, HTML, CSS, JavaScript, Thymeleaf, REST APIs, JWT Authentication</p>
+            </div>
+            <div class="featured-projects">
+                <h4>QA Automation Framework</h4>
+                <p>An automation testing framework designed to automate web application testing and improve the consistency and maintainability of test execution.</p>
+                <p><strong>Features:</strong> Automated UI test scripts, Reusable page classes, Element locators, TestNG execution, Test validation, Exception handling, Automation debugging, Test reporting</p>
+                <p class="tech">Technologies: Java, Selenium WebDriver, TestNG, XPath, Page Object Model</p>
+            </div>
+            <div class="featured-projects">
+                <h4>IoT-Based Child Safety Device</h4>
+                <p>A child safety solution designed to help parents receive notifications and stay informed about their child's safety.</p>
+                <p><strong>Functionality:</strong> Child safety monitoring concept, Parent notification functionality, Web-based interface, Data storage using SQL, Integration of IoT concepts</p>
+                <p class="tech">Technologies: HTML, CSS, PHP, SQL, IoT Concepts</p>
+            </div>
+            <div class="featured-projects">
+                <h4>Textile Management System</h4>
+                <p>A management application designed around textile business operations and information management.</p>
+                <p><strong>Modules:</strong> Textile product management, Inventory management, Record management, Database storage, Data retrieval, Management interface</p>
+                <p class="tech">Technologies: Java, MySQL</p>
+            </div>
+            <div class="featured-projects">
+                <h4>Mini Mathematics Game</h4>
+                <p>A simple interactive mathematics game developed using Java Swing to provide an interactive desktop application experience. The project demonstrates Java programming fundamentals, event handling, graphical user interface development, and basic application logic.</p>
+                <p class="tech">Technologies: Java Swing</p>
+            </div>
+            <div class="projects-section">
+                <h4>JavaScript Projects</h4>
+                <p style="color: #7f8c8d; margin-bottom: 10px;">99 JavaScript projects demonstrating proficiency in:</p>
+                <ul style="margin-left: 20px; color: #7f8c8d;">
+                    <li><strong>Games (22):</strong> 2048, Flappy Bird, Snake, Tic Tac Toe, Dino Game, Memory Game, Rock Paper Scissors, Hangman, Drum Kit, Ping Pong, and more</li>
+                    <li><strong>Tools (26):</strong> Calculators (BMI, Currency, Temperature, Unit), Password Generator, Timer, Stopwatch, Typing Speed Test, Speech Recognition, Text Editor, and more</li>
+                    <li><strong>UI Effects (7):</strong> Parallax, Glassmorphism, Neumorphism, 3D effects, Animations, Hover effects, Text effects</li>
+                    <li><strong>Calculators (20):</strong> BMI, Currency, Temperature, Unit, FD Calculator, Cash Calculator, and more</li>
+                    <li><strong>API Integration:</strong> Dictionary, Weather, Random Quotes, Speech Recognition, Text-to-Speech</li>
+                    <li><strong>Canvas:</strong> 2D games, Brick Breaker, Balloon Pop, Bird Flap</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Certifications & Training</h3>
+            <div class="featured-projects">
+                <h4>Claude Certified Associate – Foundations</h4>
+                <p>Anthropic | Passed: October 2026 | Score: 983 (Passing: 720)</p>
+                <p>Demonstrates knowledge of Claude and AI-assisted workflows</p>
+            </div>
+            <div class="featured-projects">
+                <h4>Digital Skills: User Experience</h4>
+                <p>FutureLearn - Accenture | Completed: 17 February 2025 | Score: 97%</p>
+            </div>
+            <div class="featured-projects">
+                <h4>Training Programs</h4>
+                <p>PHP Inplant Training (LITZH Tech), Java Programming Training (Kumaran System), Full-Stack Development Workshop (Purple Code Academy), Skinput Workshop (ETS Academy), Youth Talk (ICT Academy), 5G Paper Presentation (Karpagam)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Languages</h3>
+            <p style="color: #5a6c7d;">English, Hindi, Tamil, Bengali</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Projects - Somnath Gorai | Software Engineer</title>
+    <meta name="description" content="99 JavaScript projects by Somnath Gorai including games, tools, UI effects, calculators and more.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">SG</a>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="skills.html" class="nav-link">Skills</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="javascript-projects.html" class="nav-link active">JavaScript</a></li>
+                    <li><a href="certificates.html" class="nav-link">Certificates</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-toggle" id="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- JavaScript Projects Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">JavaScript <span class="highlight">Projects</span></h2>
+                <p class="section-subtitle">80+ JavaScript projects demonstrating my coding skills</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="project-search" placeholder="Search projects..." class="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All (99)</button>
+                <button class="filter-btn" data-filter="games">Games (22)</button>
+                <button class="filter-btn" data-filter="tools">Tools (26)</button>
+                <button class="filter-btn" data-filter="ui">UI Effects (7)</button>
+                <button class="filter-btn" data-filter="calculators">Calculators (20)</button>
+                <button class="filter-btn" data-filter="other">Other (24)</button>
+            </div>
+            <div class="projects-container" id="projects-container">
+                <!-- Projects will be dynamically loaded here -->
+            </div>
+            <div class="load-more">
+                <button class="btn btn-outline" id="load-more">Load More Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Somnath Gorai. All rights reserved.</p>
+                <p class="footer-role">Software Engineer | QA Automation | Frontend Development | DXC Technology</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/somnath-gorai-prs/" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/PRS-r-somnath" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:somnathgorai.p@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="projects-data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
