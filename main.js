@@ -412,18 +412,26 @@ function animateStats() {
 }
 
 // Trigger stats animation when section is visible
-const statsSection = document.querySelector('.stats-dashboard-section');
-if (statsSection) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateStats();
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    observer.observe(statsSection);
-}
+document.addEventListener('DOMContentLoaded', () => {
+    const statsSection = document.querySelector('.stats-dashboard-section');
+    if (statsSection) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(statsSection);
+        
+        // Fallback: trigger if already in view
+        const rect = statsSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            setTimeout(animateStats, 500);
+        }
+    }
+});
 
 // ===== NEWSLETTER FORM =====
 const newsletterForm = document.getElementById('newsletter-form');
